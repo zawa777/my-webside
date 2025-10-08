@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="CN-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="author" content="陳定宏">
+    <meta prooerty="og:title" content="陳定宏PRAC_1005">
+    <meta property="og:description" content="這是我的第一個作業，也不是學習筆記啦!只能說是一個簡單的小練習，若你想要回憶回憶過往的話，我非常的歡迎!希望你能夠保持著初心!加油!你可以的!">
+    <meta property="og:image" content="image/Death-Stranding.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="keywords" content="學習, 筆記, 前端, 作品集, 設計">
+    <meta name="description" content=" 嗨！我是 阿隱／阿隱訴人，今年 18 歲，性格屬於 ENTP,喜歡用創意與熱情去連結不同的想法與人。
+        我熱愛學習新事物，尤其是設計與前端開發，這讓我能夠將創意轉化為實際的作品。<br>在這個網站中，我將分享我的學習筆記、設計作品以及前端專案，並記錄我在這條充滿挑戰與成長的道路上的點滴。
+        希望透過這個平台，不僅能夠展示我的能力，也能夠與志同道合的朋友交流與合作。">
+    <title>陳定宏PRAC_1005</title>
+    <!-- ===== 外部文件 ===== -->
+    <script src="script.js"></script>
+    <!-- 背景音樂 -->
+    <style type="text/css">
+        /* ===== 基本排版 ===== */
+        @import 'layout.css';
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background-color: #141414;
+        }
+
+        .all {
+            max-width: 1200px;
+            margin: auto;
+            margin-right: 250pt;
+            padding: 20px;
+            background-color: #141414;
+        }
+
+        header {
+            margin-bottom: 20px;
+            right: 0;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #1e1e1e;
+            display: flex;
+            justify-content: flex-end;
+            /* 導覽項目靠右 */
+            align-items: center;
+            /* 垂直置中 */
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            /* 確保導覽列在最上層 */
+        }
+
+
+        .nav-list {
+            background-color: transparent;
+            white-space: nowrap;
+            display: flex;
+            list-style: none;
+            /* 移除預設圓點 */
+            width: auto;
+            margin-right: 20pt;
+            padding: 0;
+            gap: 30px;
+            /* 每個選項的間距 */
+        }
+
+        .nav-list a {
+            font-size: 16px;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            /* 移除底線 */
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+
+        .nav-list li:hover,
+        .nav-list a:hover {
+            color: #ffcc00;
+            /* 滑過變色效果 */
+            transform: scale(1.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-list .sub-text {
+            text-align: center;
+            display: block;
+            /* 讓文字換行成新行 */
+            font-size: 12px;
+            /* 副標字小一些 */
+            color: #cccccc;
+            /* 顏色比主標淡 */
+            line-height: 1;
+            /* 行距緊湊 */
+        }
+
+
+
+        main {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        aside {
+            position: fixed;
+            top: 0;
+            right: 0;
+            /* 改成 right: 0; 可放右邊 */
+            height: 100vh;
+            /* 佔滿整個視窗高度 */
+            width: 250px;
+            /* 側邊欄寬度 */
+            padding: 20px;
+            border-radius: 0;
+            background-color: #1e1e1e;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+
+            /* 超出時可捲動 */
+            @media (max-width: 768px) {
+                aside {
+                    display: none;
+                }
+            }
+
+        }
+
+        footer {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #eeeeee;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+
+        /* ===== 標題區 ===== */
+        h1 {
+            color: #eeeeee;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        h2 {
+            color: #eeeeee;
+            text-align: center;
+            margin-bottom: auto;
+            font-size: 18px;
+        }
+
+        h3 {
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .hr1 {
+            border: 0;
+            width: 100%;
+            text-align: center;
+            height: 6px;
+            background: #eeeeee;
+            margin: 10px auto;
+        }
+
+        .hr2 {
+            border: 0;
+            width: 15%;
+            text-align: center;
+            height: 4px;
+            background: #828282;
+            margin: auto auto;
+        }
+
+        .hr3 {
+            border: 0;
+            width: 30%;
+            text-align: center;
+            height: 4px;
+            background: #1e1e1e;
+            margin: 20px auto;
+        }
+
+        .title-box {
+            background: #101010;
+            padding: 24px 0;
+            border-radius: 12px;
+            margin-top: 0px;
+            ;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .title-box h1:hover {
+            color: #ffcc00;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+        /* =====  段落文字 ===== */
+        .p1 {
+            font-size: 16px;
+            color: #eeeeee;
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+            line-height: 1.6;
+            padding: 0 20px;
+            /* 內邊距，讓文字不緊貼邊框 */
+        }
+
+        .p0 {
+            margin-bottom: 24px;
+            /* 段落之間空白 */
+        }
+
+        .container {
+            max-width: 100%;
+            height: auto;
+            margin: auto;
+            padding: 0px;
+            background: #141414;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+
+        /* ===== 橫幅圖片 ===== */
+        .banner {
+            width: 100%;
+            max-width: 100%;
+            height: 300px;
+            overflow: hidden;
+            margin: 20px auto;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+        }
+
+        .banner img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0.8;
+        }
+
+
+
+        /* ===== 列表 ===== */
+
+        li {
+            margin-bottom: 8px;
+            color: #1d1d1d;
+            font-size: 16px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        ul {
+            max-width: 300px;
+            margin: auto;
+            padding: auto;
+            text-align: center;
+            color: #101010;
+            background-color: #eeeeee;
+        }
+
+        .ol {
+            margin: auto;
+            margin-top: 20px;
+            max-width: 400px;
+            padding: 10px;
+            background-color: #eeeeee;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .table1 {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            color: #eeeeee;
+        }
+
+        /* ===== 表單 ===== */
+        .form-box {
+            background: #222;
+            padding: 32px 24px;
+            border-radius: 16px;
+            max-width: 400px;
+            margin: 32px auto;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+            color: #fff;
+        }
+
+        .form-box h3 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #ffcc00;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background: #333;
+            color: #fff;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ffcc00;
+            outline: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px 0;
+            background: linear-gradient(90deg, #ffcc00 60%, #ff8800 100%);
+            color: #222;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #ff8800 60%, #ffcc00 100%);
+            color: #fff;
+        }
+
+        /
+        /*=====icon=====*/
+        .music-icon {
+            position: fixed;
+            top: 20px;
+            right: 100px;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+        }
+
+        .music-icon img {
+            width: 100%;
+            height: 100%;
+            animation: rotate 3s linear infinite;
+            /* 持續旋轉 */
+        }
+
+        .music-icon.paused img {
+            animation-play-state: paused;
+            /* 暫停旋轉 */
+        }
+
+        /* 旋轉動畫 */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .music-icon img.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        }
+    </style>
+</head>
+
+<body id="all">
+    <!-- 背景音樂 -->
+    <audio id="bgMusic" src="audio/ManDown.mp3" loop autoplay></audio>
+    <nav class="nav">
+        <img src="image/icon.png" alt="網站圖示" title="網站圖示" style="width:40px;height:40px;margin-right:10px;">
+        <ul class="nav-list" style="margin-right: 70pt;">
+            <li><a href="#home">首頁<br>
+                    <span class="sub-text">Welcome</span>
+                </a></li>
+            <li><a href="#about">關於我<br>
+                    <span class="sub-text">About Me</span>
+                </a></li>
+            <li><a href="#projects">作品集<br>
+                    <span class="sub-text">Portfolio</span>
+                </a></li>
+            <li><a href="#blog">部落格<br>
+                    <span class="sub-text">Blog</span>
+                </a></li>
+            <li><a href="#contact">聯絡<br>
+                    <span class="sub-text">Contact</span>
+                </a></li>
+        </ul>
+        <!-- 音樂 icon -->
+        <div class="music-icon" id="musicIcon" style="margin-right: 50pt; cursor: pointer;">
+            <img src="icon/音乐cd_music-cd.svg" alt="音樂" />
+        </div>
+
+        <!-- 背景音樂 -->
+        <audio id="bgMusic" src="audio/ManDown.mp3" loop></audio>
+
+    </nav>
+    <div class="all">
+        <header>
+            <div class="container">
+                <div class="banner">
+                    <a href="image/Death-Stranding.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="image/Death-Stranding.jpg" alt="橫幅圖片" title="橫幅圖片">
+                        <h1 class="title-box">歡迎來到我的學習筆記</h1>
+                    </a>
+                </div>
+                <hr class="hr1">
+                <hr class="hr2">
+        </header>
+        <main>
+
+            <div class="p1" <p1 class="p1">
+                <b>我的第一個作業</b><br>也不是學習筆記啦!<br>只能說是一個簡單的小練習<br>若你想要回憶回憶過往的話，我非常的歡迎!<br>希望你能夠保持著初心!加油!你可以的!
+                </p1>
+            </div>
+            <div class="ol">
+                <h3>這裡會記錄一些關於我的事</h3>
+                <ul type="square">
+                    <li>自傳</li>
+                    <li>平面與美術設計等</li>
+                    <li>網頁前端與UIUX設計</li>
+                </ul>
+            </div>
+        </main>
+        <aside>
+            <!-- 表單開始 -->
+            <div class="form-box">
+                <h3>聯絡表單</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="name">姓名：</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">電子郵件：</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">詢問類型：</label>
+                        <select id="type" name="type">
+                            <option value="general">一般問題</option>
+                            <option value="design">設計相關</option>
+                            <option value="frontend">前端技術</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言內容：</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit">送出</button>
+                </form>
+            </div>
+            <!-- 表單結束 -->
+        </aside>
+    </div>
+
+    <footer>
+        <hr class="hr3">
+        <p style="text-align: center;">&copy; 2024 我的學習筆記網站.</p>
+    </footer>
+
+
+    </div class="all">
+
+
+</body>
+
+</html>
